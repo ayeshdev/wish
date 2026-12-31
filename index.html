@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy New Year 2027 | අයේෂ් නිරෝෂන්</title>
+
+  <!-- Open Graph Meta Tags for WhatsApp / Social Preview -->
+  <meta property="og:title" content="Happy New Year 2027! ✨">
+  <meta property="og:description" content="ආදරණීය දුවේ පුතේ, සර් එවපු 2027 අලුත් අවුරුදු සුබ පැතුම බලන්න 🎆">
+  <meta property="og:type" content="website">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
@@ -27,7 +33,7 @@
       user-select: none;
     }
 
-    /* Single lightweight canvas for fireworks and cursor sparks */
+    /* Single lightweight canvas for realistic fireworks and cursor sparks */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -35,6 +41,30 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
+    }
+
+    /* Sound toggle button (top-right) */
+    #sound-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #sound-toggle:hover {
+      transform: scale(1.08);
+      background: rgba(30, 41, 59, 0.9);
     }
 
     /* Step 1: Simple welcome screen */
@@ -140,10 +170,10 @@
     }
 
     .wish-box {
-      margin: 20px auto 28px;
+      margin: 20px auto 24px;
       max-width: 680px;
       padding: 18px 24px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 18px;
     }
@@ -161,18 +191,18 @@
       margin-top: 8px;
     }
 
-    /* Bottom-center Teacher Card: Name & Qualification on LEFT, Cutout Photo on RIGHT */
+    /* Bottom-center Teacher Card: Name & Qualification on LEFT, Large Cutout Photo on RIGHT */
     .teacher-footer-card {
       margin: 0 auto;
-      max-width: 600px;
-      background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.94));
+      max-width: 680px;
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.92));
       border: 2px solid rgba(250, 204, 21, 0.45);
       border-radius: 22px;
-      padding: 16px 26px 0 28px;
+      padding: 10px 24px 0 32px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 24px;
+      justify-content: space-between;
+      gap: 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
@@ -180,11 +210,12 @@
     .teacher-details {
       flex: 1;
       text-align: left;
-      padding-bottom: 16px;
+      padding: 24px 0;
+      z-index: 2;
     }
 
     .teacher-name {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: #fde047;
       line-height: 1.3;
@@ -192,31 +223,35 @@
 
     .teacher-qual {
       font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 500;
       color: #e2e8f0;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
+    /* Enlarged photo wrapper with negative vertical margins to trim transparent PNG padding */
     .teacher-photo-wrap {
       flex-shrink: 0;
-      width: 220px;
+      width: 340px;
+      margin-top: -85px;
+      margin-bottom: -60px;
+      margin-right: -10px;
       display: flex;
       justify-content: flex-end;
       align-items: flex-end;
-      align-self: flex-end;
       position: relative;
     }
 
     .teacher-photo-wrap::before {
       content: '';
       position: absolute;
-      bottom: 8px;
-      right: 10px;
-      width: 170px;
-      height: 170px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.35), rgba(56, 189, 248, 0.15), transparent 70%);
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.35), rgba(56, 189, 248, 0.18), transparent 70%);
       z-index: 0;
       pointer-events: none;
     }
@@ -237,21 +272,23 @@
     }
 
     /* Mobile responsive layout */
-    @media (max-width: 580px) {
+    @media (max-width: 620px) {
       .teacher-footer-card {
         flex-direction: column;
         padding: 20px 18px 0 18px;
-        gap: 10px;
+        gap: 0;
       }
 
       .teacher-details {
         text-align: center;
-        padding-bottom: 4px;
+        padding: 4px 0 8px 0;
       }
 
       .teacher-photo-wrap {
-        width: 200px;
-        align-self: center;
+        width: 300px;
+        margin-top: -70px;
+        margin-bottom: -55px;
+        margin-right: 0;
         justify-content: center;
       }
     }
@@ -269,6 +306,7 @@
 <body>
 
   <canvas id="fx-canvas"></canvas>
+  <button id="sound-toggle" aria-label="Toggle firework sound" title="Sound On/Off">🔊</button>
 
   <!-- Step 1: Welcome Screen -->
   <div id="welcome-screen">
@@ -297,7 +335,7 @@
       </p>
     </div>
 
-    <!-- Bottom-center block: Name & Qualification on LEFT, Cutout Photo on RIGHT -->
+    <!-- Bottom-center block: Name & Qualification on LEFT, Large Cutout Photo on RIGHT -->
     <div class="teacher-footer-card">
       <div class="teacher-details">
         <div class="teacher-name">අයේෂ් නිරෝෂන්</div>
@@ -319,14 +357,135 @@
     const welcomeScreen = document.getElementById('welcome-screen');
     const mainScreen = document.getElementById('main-screen');
     const openBtn = document.getElementById('open-btn');
+    const soundToggle = document.getElementById('sound-toggle');
 
-    const COLORS = ['#fde047', '#fb923c', '#f472b6', '#38bdf8', '#4ade80', '#c084fc', '#ff3b7f'];
-    const MAX_PARTICLES = 180;
+    const PALETTES = [
+      ['#fde047', '#f59e0b', '#ffffff'],
+      ['#f472b6', '#ec4899', '#fbcfe8'],
+      ['#38bdf8', '#818cf8', '#e0f2fe'],
+      ['#4ade80', '#22d3ee', '#fef08a'],
+      ['#fb923c', '#ef4444', '#fde047'],
+      ['#c084fc', '#f472b6', '#38bdf8']
+    ];
+    const CURSOR_COLORS = ['#fde047', '#fb923c', '#f472b6', '#38bdf8', '#4ade80', '#c084fc'];
+    const MAX_PARTICLES = 280;
 
+    let rockets = [];
     let particles = [];
+    let flashes = [];
     let isOpened = false;
+    let isMuted = false;
     let lastTrailTime = 0;
 
+    // --- Realistic Firework Audio Synthesizer (Web Audio API, no MP3 needed) ---
+    let audioCtx = null;
+    let noiseBuffer = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        // Pre-generate 1.5 seconds of reusable white noise for fast, lag-free playback
+        const bufferSize = Math.floor(audioCtx.sampleRate * 1.5);
+        noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Rocket launch whoosh sound
+    function playLaunchSound() {
+      if (isMuted || !audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(550, now);
+      filter.frequency.exponentialRampToValueAtTime(1900, now + 0.35);
+      filter.Q.value = 3.5;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(now);
+      src.stop(now + 0.4);
+    }
+
+    // Deep explosion boom + realistic crackling sparks
+    function playExplosionSound(intensity = 1) {
+      if (isMuted || !audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Sub-bass thump
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.28);
+      oscGain.gain.setValueAtTime(0.32 * intensity, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.36);
+
+      // 2. Filtered noise blast
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const lowpass = audioCtx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(1400, now);
+      lowpass.frequency.exponentialRampToValueAtTime(160, now + 0.75);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.38 * intensity, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+
+      noise.connect(lowpass);
+      lowpass.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
+      noise.stop(now + 0.85);
+
+      // 3. Staggered high-frequency crackles
+      const crackleCount = 5;
+      for (let i = 0; i < crackleCount; i++) {
+        const delay = 0.14 + Math.random() * 0.42;
+        const pop = audioCtx.createBufferSource();
+        pop.buffer = noiseBuffer;
+
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 2400 + Math.random() * 1800;
+
+        const popGain = audioCtx.createGain();
+        popGain.gain.setValueAtTime(0.08 * intensity, now + delay);
+        popGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.05);
+
+        pop.connect(hp);
+        hp.connect(popGain);
+        popGain.connect(audioCtx.destination);
+        pop.start(now + delay, Math.random() * 0.5, 0.06);
+      }
+    }
+
+    // --- Canvas & Realistic Fireworks Engine ---
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -334,58 +493,150 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function spawnParticle(x, y, vx, vy, size, color, decay, gravity) {
+    function launchRocket(targetX, targetY) {
+      const startX = targetX + (Math.random() - 0.5) * 140;
+      const startY = canvas.height + 10;
+      const frames = 28 + Math.random() * 14;
+      const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        prevX: startX,
+        prevY: startY,
+        vx: (targetX - startX) / frames,
+        vy: (targetY - startY) / frames,
+        targetY,
+        color: palette[0],
+        palette
+      });
+
+      playLaunchSound();
+    }
+
+    function spawnParticle(p) {
       if (particles.length >= MAX_PARTICLES) {
         particles.shift();
       }
-      particles.push({ x, y, vx, vy, size, color, alpha: 1, decay, gravity });
+      particles.push(p);
     }
 
-    function createFirework(x, y) {
-      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      const count = 36;
+    function explodeFirework(x, y, palette) {
+      // Soft brief flash at explosion center
+      flashes.push({ x, y, radius: 42, alpha: 0.55, color: palette[0] });
+
+      const count = 52;
+      const isRing = Math.random() < 0.35;
+
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-        const speed = Math.random() * 4.5 + 1.8;
-        spawnParticle(
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const speed = isRing
+          ? 4.6 + Math.random() * 0.9
+          : Math.random() * 5.4 + 1.4;
+        const color = palette[Math.floor(Math.random() * palette.length)];
+
+        spawnParticle({
           x,
           y,
-          Math.cos(angle) * speed,
-          Math.sin(angle) * speed,
-          Math.random() * 2.2 + 1.8,
+          prevX: x,
+          prevY: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 1.8 + 1.2,
           color,
-          Math.random() * 0.015 + 0.016,
-          0.055
-        );
+          alpha: 1,
+          decay: Math.random() * 0.012 + 0.013,
+          gravity: 0.065,
+          drag: 0.965,
+          twinkle: Math.random() < 0.45,
+          isSpark: true
+        });
       }
+
+      playExplosionSound(0.9 + Math.random() * 0.25);
     }
 
     function createCursorSpark(x, y) {
       const now = performance.now();
-      if (now - lastTrailTime < 22) return;
+      if (now - lastTrailTime < 24) return;
       lastTrailTime = now;
 
-      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      spawnParticle(
+      const color = CURSOR_COLORS[Math.floor(Math.random() * CURSOR_COLORS.length)];
+      spawnParticle({
         x,
         y,
-        (Math.random() - 0.5) * 1.8,
-        (Math.random() - 0.5) * 1.8 - 0.6,
-        Math.random() * 2.8 + 2,
+        prevX: x,
+        prevY: y,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: (Math.random() - 0.5) * 1.8 - 0.6,
+        size: Math.random() * 2.4 + 1.8,
         color,
-        0.032,
-        0.015
-      );
+        alpha: 1,
+        decay: 0.038,
+        gravity: 0.015,
+        drag: 0.98,
+        twinkle: false,
+        isSpark: false
+      });
     }
 
     function animate() {
       requestAnimationFrame(animate);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // Fade previous frame cleanly while preserving CSS background gradient (creates realistic trails)
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Additive blending for bright, realistic glowing sparks
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Draw brief burst flashes
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i];
+        f.alpha -= 0.09;
+        f.radius += 3;
+        if (f.alpha <= 0) {
+          flashes.splice(i, 1);
+          continue;
+        }
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Update & draw ascending rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.prevX = r.x;
+        r.prevY = r.y;
+        r.x += r.vx;
+        r.y += r.vy;
+
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(r.prevX, r.prevY);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+
+        if (r.y <= r.targetY) {
+          explodeFirework(r.x, r.y, r.palette);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & draw firework sparks + cursor particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.vx *= 0.97;
-        p.vy *= 0.97;
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
         p.vy += p.gravity;
         p.x += p.vx;
         p.y += p.vy;
@@ -396,15 +647,33 @@
           continue;
         }
 
+        // Subtle glitter flicker near end of spark life
+        if (p.twinkle && p.alpha < 0.45 && Math.random() < 0.4) {
+          continue;
+        }
+
         ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.isSpark) {
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.size;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.prevX, p.prevY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+
       ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
     }
 
+    // Event listeners
     window.addEventListener('mousemove', (e) => createCursorSpark(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
@@ -413,33 +682,44 @@
     }, { passive: true });
 
     window.addEventListener('click', (e) => {
-      if (isOpened) {
-        createFirework(e.clientX, e.clientY);
+      if (isOpened && e.target !== soundToggle) {
+        initAudio();
+        launchRocket(e.clientX, e.clientY);
       }
     });
 
+    soundToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      soundToggle.textContent = isMuted ? '🔇' : '🔊';
+    });
+
     openBtn.addEventListener('click', () => {
+      initAudio(); // Unlocks Web Audio immediately on user interaction
       welcomeScreen.style.opacity = '0';
       welcomeScreen.style.transform = 'scale(0.92)';
 
       setTimeout(() => {
         welcomeScreen.style.display = 'none';
         mainScreen.style.display = 'block';
+        soundToggle.style.display = 'block';
         requestAnimationFrame(() => mainScreen.classList.add('visible'));
         isOpened = true;
 
-        createFirework(canvas.width * 0.25, canvas.height * 0.22);
-        createFirework(canvas.width * 0.75, canvas.height * 0.22);
-        createFirework(canvas.width * 0.5, canvas.height * 0.16);
+        // Initial staggered rocket salvo
+        launchRocket(canvas.width * 0.25, canvas.height * 0.22);
+        setTimeout(() => launchRocket(canvas.width * 0.75, canvas.height * 0.22), 260);
+        setTimeout(() => launchRocket(canvas.width * 0.5, canvas.height * 0.16), 520);
 
+        // Periodic realistic launches
         setInterval(() => {
           if (!document.hidden) {
-            createFirework(
-              Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
-              Math.random() * canvas.height * 0.35 + canvas.height * 0.08
+            launchRocket(
+              Math.random() * canvas.width * 0.76 + canvas.width * 0.12,
+              Math.random() * canvas.height * 0.32 + canvas.height * 0.1
             );
           }
-        }, 1800);
+        }, 2100);
       }, 420);
     });
 
