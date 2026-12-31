@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 | අයේෂ් නිරෝෂන්</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 45%, #020617 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      user-select: none;
+    }
+
+    /* Single lightweight canvas for fireworks and cursor sparks */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Step 1: Simple welcome screen */
+    #welcome-screen {
+      position: relative;
+      z-index: 10;
+      max-width: 460px;
+      width: 100%;
+      padding: 36px 26px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 24px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .welcome-emoji {
+      font-size: 3.5rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      animation: floatY 2.2s ease-in-out infinite;
+    }
+
+    #welcome-screen h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 10px;
+    }
+
+    #welcome-screen p {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ec4899, #f97316, #eab308);
+      color: #ffffff;
+      border: none;
+      padding: 14px 34px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.65);
+    }
+
+    /* Step 2: Main New Year content */
+    #main-screen {
+      position: relative;
+      z-index: 10;
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      max-width: 780px;
+      width: 100%;
+      text-align: center;
+    }
+
+    #main-screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .year-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(3.8rem, 12vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(90deg, #fde047, #fb923c, #f472b6, #38bdf8, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+
+    .greeting-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.45rem, 4.2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      color: #f8fafc;
+    }
+
+    .greeting-si {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      color: #fde047;
+      margin-top: 4px;
+    }
+
+    .wish-box {
+      margin: 20px auto 28px;
+      max-width: 680px;
+      padding: 18px 24px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+    }
+
+    .wish-si {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #f1f5f9;
+    }
+
+    .wish-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-top: 8px;
+    }
+
+    /* Bottom-center Teacher Card: Name & Qualification on LEFT, Cutout Photo on RIGHT */
+    .teacher-footer-card {
+      margin: 0 auto;
+      max-width: 600px;
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.94));
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: 22px;
+      padding: 16px 26px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .teacher-details {
+      flex: 1;
+      text-align: left;
+      padding-bottom: 16px;
+    }
+
+    .teacher-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.3;
+    }
+
+    .teacher-qual {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .teacher-photo-wrap {
+      flex-shrink: 0;
+      width: 220px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      align-self: flex-end;
+      position: relative;
+    }
+
+    .teacher-photo-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.35), rgba(56, 189, 248, 0.15), transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .teacher-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hint-text {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* Mobile responsive layout */
+    @media (max-width: 580px) {
+      .teacher-footer-card {
+        flex-direction: column;
+        padding: 20px 18px 0 18px;
+        gap: 10px;
+      }
+
+      .teacher-details {
+        text-align: center;
+        padding-bottom: 4px;
+      }
+
+      .teacher-photo-wrap {
+        width: 200px;
+        align-self: center;
+        justify-content: center;
+      }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Step 1: Welcome Screen -->
+  <div id="welcome-screen">
+    <div class="welcome-emoji">🎆</div>
+    <h2>ආදරණීය දුවේ පුතේ...</h2>
+    <p>
+      උදා වන 2027 නව වසර වෙනුවෙන් සර් ඔයාලට පුංචි සුබ පැතුමක් එව්වා.
+      පහත බොත්තම ඔබලා ඒක බලන්න ✨
+    </p>
+    <button class="open-btn" id="open-btn">සුබ පැතුම බලන්න ✨</button>
+  </div>
+
+  <!-- Step 2: Main New Year Greeting -->
+  <div id="main-screen">
+    <div class="year-heading">2027</div>
+    <div class="greeting-en">Happy New Year!</div>
+    <div class="greeting-si">සුබ නව වසරක් වේවා!</div>
+
+    <div class="wish-box">
+      <p class="wish-si">
+        ආදරණීය දුවේ පුතේ, උදා වූ 2027 නව වසර ඔබ සැමගේ අධ්‍යාපන කටයුතු සාර්ථක වන,
+        නව දැනුමෙන් සහ විශිෂ්ට ජයග්‍රහණයන්ගෙන් පිරුණු සුබම සුබ නව වසරක් වේවා!
+      </p>
+      <p class="wish-en">
+        May 2027 bring you wisdom, confidence, and outstanding success in all your studies!
+      </p>
+    </div>
+
+    <!-- Bottom-center block: Name & Qualification on LEFT, Cutout Photo on RIGHT -->
+    <div class="teacher-footer-card">
+      <div class="teacher-details">
+        <div class="teacher-name">අයේෂ් නිරෝෂන්</div>
+        <div class="teacher-qual">B.Eng in Software Engineering</div>
+      </div>
+
+      <div class="teacher-photo-wrap">
+        <img src="teacher.png" alt="අයේෂ් නිරෝෂන්" class="teacher-photo">
+      </div>
+    </div>
+
+    <div class="hint-text">✨ Screen එක උඩින් Mouse එක යවන්න හෝ Click කරන්න 🎆</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const mainScreen = document.getElementById('main-screen');
+    const openBtn = document.getElementById('open-btn');
+
+    const COLORS = ['#fde047', '#fb923c', '#f472b6', '#38bdf8', '#4ade80', '#c084fc', '#ff3b7f'];
+    const MAX_PARTICLES = 180;
+
+    let particles = [];
+    let isOpened = false;
+    let lastTrailTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnParticle(x, y, vx, vy, size, color, decay, gravity) {
+      if (particles.length >= MAX_PARTICLES) {
+        particles.shift();
+      }
+      particles.push({ x, y, vx, vy, size, color, alpha: 1, decay, gravity });
+    }
+
+    function createFirework(x, y) {
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = Math.random() * 4.5 + 1.8;
+        spawnParticle(
+          x,
+          y,
+          Math.cos(angle) * speed,
+          Math.sin(angle) * speed,
+          Math.random() * 2.2 + 1.8,
+          color,
+          Math.random() * 0.015 + 0.016,
+          0.055
+        );
+      }
+    }
+
+    function createCursorSpark(x, y) {
+      const now = performance.now();
+      if (now - lastTrailTime < 22) return;
+      lastTrailTime = now;
+
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      spawnParticle(
+        x,
+        y,
+        (Math.random() - 0.5) * 1.8,
+        (Math.random() - 0.5) * 1.8 - 0.6,
+        Math.random() * 2.8 + 2,
+        color,
+        0.032,
+        0.015
+      );
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    window.addEventListener('mousemove', (e) => createCursorSpark(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        createCursorSpark(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('click', (e) => {
+      if (isOpened) {
+        createFirework(e.clientX, e.clientY);
+      }
+    });
+
+    openBtn.addEventListener('click', () => {
+      welcomeScreen.style.opacity = '0';
+      welcomeScreen.style.transform = 'scale(0.92)';
+
+      setTimeout(() => {
+        welcomeScreen.style.display = 'none';
+        mainScreen.style.display = 'block';
+        requestAnimationFrame(() => mainScreen.classList.add('visible'));
+        isOpened = true;
+
+        createFirework(canvas.width * 0.25, canvas.height * 0.22);
+        createFirework(canvas.width * 0.75, canvas.height * 0.22);
+        createFirework(canvas.width * 0.5, canvas.height * 0.16);
+
+        setInterval(() => {
+          if (!document.hidden) {
+            createFirework(
+              Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+              Math.random() * canvas.height * 0.35 + canvas.height * 0.08
+            );
+          }
+        }, 1800);
+      }, 420);
+    });
+
+    animate();
+  </script>
+</body>
+</html>
